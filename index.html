@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nazek Al-Rfooh · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&family=Lalezar&family=Cairo:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a designer's presentation deck as a web page: airy, confident, a little playful
+   IDEA: a Figma canvas: dot grid, selection boxes, a cursor with a name tag, blue annotations
+   PICTURE: real product screens on soft colour cards, with dashed annotation arrows
+   COLOUR and TYPE: white canvas, ink text, Figma blue for selection and notes, one pastel per project; Raleway light + Inter
+   LAYOUT: cover, about, numbered contents, then each project as a long section like a deck */
+:root{color-scheme:light;--bg:#fff;--ink:#16171a;--soft:#6a6d74;--line:#e7e7e7;--blue:#2f5bea;--blue2:#e9eefe;
+--y:#fff3c4;--g:#e3e3e3;--m:#d9f0d0;--p:#ffe3cf;--s:#dbe6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Raleway,Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--blue);z-index:30}
+nav{position:sticky;top:0;z-index:20;background:#ffffffe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;min-height:60px;flex-wrap:wrap}
+.logo{font:600 17px Raleway,sans-serif;text-decoration:none;margin-inline-end:auto}
+nav a.n{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0}nav a.n:hover,nav a.n.on{color:var(--ink)}
+.hire{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.dots{background-image:radial-gradient(#d8d8d8 1.2px,transparent 1.2px);background-size:22px 22px}
+/* cover */
+.cover{overflow-x:clip;min-height:min(88vh,760px);display:grid;place-items:center;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#fff)}
+.title{position:relative;z-index:1;font:500 clamp(64px,13vw,168px)/1 Raleway,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.title span{color:#c9c9c9;font-weight:400}
+.sel{position:absolute;letter-spacing:0;line-height:1.4;border:1.5px solid var(--blue);background:#fff;padding:6px 14px;font:500 clamp(13px,1.4vw,17px) Inter,sans-serif;opacity:0;transform:scale(.8);transition:.6s cubic-bezier(.3,1.5,.5,1)}
+.sel::before,.sel::after,.sel i::before,.sel i::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--blue)}
+.sel::before{left:-5px;top:-5px}.sel::after{right:-5px;top:-5px}.sel i::before{left:-5px;bottom:-5px}.sel i::after{right:-5px;bottom:-5px}
+.s1{right:-4%;top:-28%}.s2{left:1%;bottom:-34%}
+.tag{position:absolute;left:52%;bottom:-48%;display:flex;align-items:flex-start;opacity:0;transform:translate(120px,80px);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .5s,opacity .4s .5s}
+.tag svg{width:34px;height:34px;margin:-14px -4px 0 0}
+.tag b{letter-spacing:0;line-height:1.4;background:var(--blue);color:#fff;font:500 clamp(13px,1.4vw,17px) Inter,sans-serif;padding:10px 18px;border-radius:6px;margin-top:16px;white-space:nowrap}
+.cover.in .sel,.cover.in .tag{opacity:1;transform:none}
+.cover.in .s2{transition-delay:.25s}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--soft);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll i{width:1px;height:34px;background:var(--soft);animation:sc 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* about */
+section{padding:clamp(56px,8vw,110px) 0}
+.ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph{aspect-ratio:1;border-radius:50%;max-width:360px;width:100%;margin:0 auto;background:radial-gradient(circle at 30% 25%,#cfdcff,#2f5bea 75%);display:grid;place-items:center;color:#fff;font:300 clamp(64px,9vw,110px) Raleway,sans-serif;position:relative}
+.ph .sel{left:auto;right:-6%;top:6%;color:var(--ink)}
+.ab h2{font-weight:400;font-size:clamp(40px,5.5vw,68px);letter-spacing:-.02em}
+.ab .bio{margin-top:22px;font-size:17px;color:#3a3c42;max-width:56ch}
+.ab .bio b{font-weight:600;color:var(--ink)}
+.ab .exp{margin-top:14px;font-size:14px;font-style:italic;color:var(--soft)}
+.pill{display:inline-block;margin-top:24px;background:var(--blue);color:#fff;border-radius:10px;padding:10px 20px;font-weight:500}
+.ct{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
+.ct a,.ct span{display:inline-flex;gap:10px;align-items:center;color:var(--ink)}
+.ct a{color:var(--blue)}
+.ct svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:64px}
+.cols h3{font-weight:400;font-size:26px;margin-bottom:18px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.it b{font-weight:500}.it span{font-size:13px;color:var(--soft)}.it em{font-style:normal;font-size:13px;color:var(--soft);text-align:end;white-space:nowrap}
+.it p{grid-column:1/-1;font-size:14px;color:var(--soft)}
+/* contents */
+.cont h2{font-weight:400;font-size:clamp(40px,5vw,60px);margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cards a{text-decoration:none;display:block}
+.cards .im{aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.cards a:hover .im{transform:translateY(-6px)}
+.cards .im iframe{border:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent}
+.cards .im svg{position:absolute;inset:0;width:100%;height:100%}
+.cards .nm{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px}
+.cards .nm b{font:400 32px Raleway,sans-serif}.cards .nm span{font-size:15px}
+/* project */
+.proj{padding-top:0}
+.ph1{position:relative;border-radius:0;padding:clamp(48px,7vw,96px) 0;overflow:hidden}
+.ph1 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ph1 h2{font-weight:500;font-size:clamp(52px,7vw,92px);letter-spacing:-.02em}
+.ph1 h2 small{display:block;font-weight:300;font-size:.42em;color:var(--soft);letter-spacing:0;margin-top:6px}
+.ph1 .lede{margin-top:20px;font-size:15px;max-width:44ch;color:#3a3c42}
+.row2{display:flex;gap:28px;margin-top:16px;font-size:13px;color:var(--soft)}.row2 b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:12px;padding:5px 12px;border:1px solid #0000001f;border-radius:999px;background:#ffffffa6}
+.shot{position:relative;height:clamp(360px,46vw,560px)}
+.shot iframe{border:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent}
+.shot svg.big{position:absolute;inset:4%;width:92%;height:92%}
+.gp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-top:clamp(48px,6vw,80px)}
+.gp h3{font-weight:400;font-size:clamp(30px,3.4vw,42px);margin-bottom:14px}
+.gp p{color:#3a3c42;text-align:justify}
+.gp .r{text-align:right}.gp .r p{text-align:justify}
+.hl{color:var(--blue);font-weight:600}
+.kf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;padding-top:clamp(48px,6vw,90px)}
+.kf h3{font-weight:400;font-size:clamp(36px,4.4vw,56px);text-align:center}
+.kf h3 span{display:block;color:#bdbdbd;font-weight:300}
+.feat{margin-top:24px;text-align:center}
+.feat div{padding:16px 0;border-bottom:1px solid var(--line)}
+.feat b{display:block;font:500 19px Raleway,sans-serif;margin-bottom:4px}
+.feat p{font-size:14px;color:var(--soft)}
+.stats{display:grid;gap:14px}
+.stats div{border-radius:16px;padding:22px 24px;background:var(--blue2)}
+.stats b{display:block;font:500 46px/1 Raleway,sans-serif;color:var(--blue)}
+.stats span{font-size:14px;color:#3a3c42;display:block;margin-top:6px}
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.pp div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.pp b{display:block;font-weight:600;margin-bottom:6px}.pp p{font-size:14px;color:var(--soft)}
+.anno{position:relative}
+.note{position:absolute;color:var(--blue);font:500 clamp(14px,1.6vw,20px) Raleway,sans-serif;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.note svg{width:90px;height:50px;overflow:visible}
+.note path{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-dasharray:4 5;stroke-dashoffset:200;transition:stroke-dashoffset 1.4s ease .3s}
+.note.in path{stroke-dashoffset:0}
+.note circle{fill:var(--blue)}
+.lnk{color:var(--blue);font-weight:500;text-decoration:none}.lnk:hover{text-decoration:underline}
+.cta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px}
+.sep{height:1px;background:var(--line);margin-top:clamp(56px,7vw,96px)}
+.thanks{text-align:center;padding:clamp(72px,10vw,140px) 0}
+.thanks h2{font:500 clamp(56px,9vw,120px)/1 Raleway,sans-serif;letter-spacing:-.03em}
+.thanks p{margin-top:18px;color:var(--soft)}
+.thanks .ct{justify-content:center;border:0;margin-top:28px}
+footer{padding:0 0 40px;text-align:center;font-size:13px;color:var(--soft)}
+
+.blkh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:clamp(56px,7vw,96px)}
+.blkh h3,.bigh{font-weight:400;font-size:clamp(40px,5vw,64px);letter-spacing:-.02em}
+.blkh p{color:var(--soft);text-align:justify}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:10px 0;margin-top:32px}
+.flow i{flex:1 1 24px;min-width:18px;height:2px;background:var(--blue);position:relative;transform-origin:left;transform:scaleX(0);transition:transform .5s ease}
+.flow i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--blue);border-right:0}
+.flow.in i{transform:scaleX(1)}
+.flow.in i:nth-of-type(2){transition-delay:.15s}.flow.in i:nth-of-type(3){transition-delay:.3s}.flow.in i:nth-of-type(4){transition-delay:.45s}.flow.in i:nth-of-type(5){transition-delay:.6s}
+.fn{background:#eef1f8;border:1px solid #d6dcec;border-radius:8px;padding:10px 14px;text-align:center}
+.fn b{display:block;font-weight:500;font-size:14px}.fn span{font-size:12px;color:var(--soft)}
+.fn.st{background:var(--blue);color:#fff;border-color:var(--blue);border-radius:999px;padding:14px 20px;font-weight:500;font-size:14px}
+.tree{display:flex;align-items:center;gap:0;margin-top:18px;flex-wrap:wrap}
+.tree>span{background:var(--blue);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;margin-inline-end:24px}
+.tree div{display:flex;flex-wrap:wrap;gap:8px;padding-inline-start:20px;border-inline-start:2px solid var(--blue)}
+.tree em{font-style:normal;font-size:13px;background:#eef1f8;border:1px solid #d6dcec;border-radius:8px;padding:7px 12px}
+.ins{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(56px,7vw,96px);align-items:start}
+.il{margin-top:22px}.il b{font:500 20px Raleway,sans-serif}.il p{color:#3a3c42;font-size:15px;margin-top:4px}
+.cap{color:var(--soft);text-align:right;margin-bottom:22px}
+.pd{border:1px solid var(--line);border-radius:16px;padding:10px 22px 16px}
+.pd>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.pd>div span:last-child{color:var(--blue);font-weight:500}
+.pd .pdh{border-top:0}.pd .pdh b{font:500 18px Raleway,sans-serif}
+.impact{margin-top:clamp(56px,7vw,96px)}
+.rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.ring{display:grid;justify-items:center;text-align:center;position:relative}
+.ring svg{width:min(170px,100%);transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:#eceef4;stroke-width:9}
+.ring circle.v{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:314.2;stroke-dashoffset:314.2;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.ring.in circle.v{stroke-dashoffset:calc(314.2*(1 - var(--p)))}
+.ring b{position:absolute;top:calc(min(170px,100%)/2 - 22px);font:500 36px Raleway,sans-serif}
+.ring span{font-size:14px;color:var(--soft);margin-top:10px}
+.look{margin-top:clamp(56px,7vw,96px)}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) 300px minmax(0,1fr);gap:28px;align-items:center;margin-top:24px}
+.phn{height:620px;position:relative}.phn iframe{border:0;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:transparent}
+.side{display:grid;gap:56px}
+.co{position:relative}.co b{font:500 19px Raleway,sans-serif;display:block}.co p{font-size:14px;color:var(--soft);margin-top:4px}
+.side.l .co{text-align:right;padding-right:46px}.side.r .co{padding-left:46px}
+.co::after{content:"";position:absolute;top:12px;width:38px;border-top:1.6px dashed var(--blue)}
+.co::before{content:"";position:absolute;top:8px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.side.l .co::after{right:0}.side.l .co::before{right:-4px}.side.r .co::after{left:0}.side.r .co::before{left:-4px}
+.style{display:grid;grid-template-columns:220px minmax(0,1fr);border-radius:18px;overflow:hidden;margin-top:clamp(56px,7vw,96px);min-height:380px}
+.sw{display:grid}.sw div{padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}.sw span{font-size:12px;opacity:.8}
+.spec{color:#fff;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.spec .ar{font:400 clamp(72px,10vw,140px)/1 Lalezar,Cairo,sans-serif}
+.spec .font{font-size:15px;opacity:.75;margin-top:8px}
+.spec .abc{margin-top:18px;font-size:clamp(13px,1.6vw,18px);line-height:1.5;opacity:.9;letter-spacing:.04em}
+.mb{display:flex;gap:10px;margin-top:22px}.mb i{width:26px;height:26px;border-radius:50%;box-shadow:inset -3px -4px 6px #0006}
+.mb .m0{background:radial-gradient(circle at 40% 35%,#4a9cff,#0d5dc8 45%,#06326f)}.mb .m1{background:radial-gradient(circle at 40% 35%,#ffe27a,#f2a90d 45%,#9a5c00)}.mb .m2{background:radial-gradient(circle at 40% 35%,#d681d9,#8d2c91 45%,#4a0f4d)}.mb .m3{background:radial-gradient(circle at 40% 35%,#59c46b,#14782a 45%,#063b12)}.mb .m4{background:radial-gradient(circle at 40% 35%,#c76a2d,#7a330c 45%,#3a1503)}.mb .m5{background:radial-gradient(circle at 40% 35%,#ff6a5a,#c81414 45%,#650404)}
+.thanks{position:relative;overflow:hidden}
+.wm{position:absolute;left:-4%;top:50%;transform:translateY(-50%);font:600 clamp(260px,40vw,520px)/1 Raleway,sans-serif;color:#2f5bea;opacity:.06;pointer-events:none;letter-spacing:-.06em}
+@media(max-width:900px){.blkh,.ins{grid-template-columns:minmax(0,1fr)}.cap{text-align:left}.lk{grid-template-columns:minmax(0,1fr)}.side.l .co{text-align:left;padding:0 0 0 46px}.side.l .co::after{left:0;right:auto}.side.l .co::before{left:-4px;right:auto}.side{gap:22px}.phn{height:520px;max-width:280px;margin:0 auto;width:100%}.style{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.sw div{min-height:84px}.flow{flex-direction:column;align-items:stretch}.flow i{height:20px;width:2px;flex:none;margin:0 auto;transform-origin:top;transform:scaleY(0)}.flow.in i{transform:none}.flow i::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--blue);border-bottom:0}}
+@media(max-width:600px){.rings{grid-template-columns:minmax(0,1fr)}}
+
+.cards .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.cards a:hover .im img{transform:scale(1.05)}
+.shot img.cov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:14px}
+.wide{margin:clamp(40px,6vw,80px) 0 0;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px #0000001f}
+.wide img{display:block;width:100%;height:auto}
+.chips.dk2 span{background:#ffffff12;border-color:#ffffff26;color:#e9e9ee}
+.chips.dk span{background:#ffffff14;border-color:#c5903066;color:#f8d9a5}
+/* motion */
+html.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .zm{transform:scale(.92) translateY(30px)}html.js .zm.in{transform:none}
+.hm rect.c{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.hm.go rect.c{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){html.js .rv,.sel,.tag{opacity:1!important;transform:none!important;transition:none}.hm rect.c{transform:none}.note path{stroke-dashoffset:0}.scroll i{animation:none}}
+@media(max-width:900px){.ab,.ph1 .wrap,.gp,.kf,.cols{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pp{grid-template-columns:minmax(0,1fr)}.gp .r{text-align:left}.note{display:none}nav a.n{display:none}}
+@media(max-width:600px){.title{font-size:15vw}.s1{right:0;top:-40%}.s2{bottom:-46%}.tag{left:34%;bottom:-80%}.cards .nm b{font-size:24px}}
+
+@media print{nav,#prog,.scroll{display:none!important}.sel,.tag{opacity:1!important;transform:none!important}.flow i{transform:none!important}.ring circle.v{stroke-dashoffset:calc(314.2*(1 - var(--p)))!important}.note path{stroke-dashoffset:0!important}section,.ph1,figure,.style,.lk{break-inside:avoid}.proj{break-before:page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+</head>
+<body>
+<div id="prog"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Nazek Al-Rfooh</a>
+  <a class="n" href="#about">About</a><a class="n" href="#contents">Work</a><a class="n" href="#contact">Contact</a>
+  <a class="hire" href="mailto:nazekeid00@gmail.com">Hire me</a>
+</div></nav>
+
+<header class="cover dots" id="top">
+  <h1 class="title">Portfolio <span>’26</span>
+    <span class="sel s1" style="color:var(--ink)"><i></i>UX Researcher</span>
+    <span class="sel s2" style="color:var(--ink)"><i></i>UX/UI Designer</span>
+    <span class="tag"><svg viewBox="0 0 34 34"><path d="M4 2 L30 14 L17 17 L12 30 Z" fill="#2f5bea" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><b>Nazek Al-Rfooh</b></span>
+  </h1>
+  <div class="scroll">Scroll<i></i></div>
+</header>
+
+<section id="about"><div class="wrap">
+  <div class="ab">
+    <div class="ph rv">NA<span class="sel" style="opacity:1;transform:none"><i></i>Amman</span></div>
+    <div>
+      <h2 class="rv">Nazek Al-Rfooh</h2>
+      <p class="rv" style="margin-top:10px;font-size:18px;color:var(--blue);font-weight:500">UX/UI Designer | UX Researcher</p>
+      <p class="bio rv" style="--d:.1s">Curious and empathetic. I'm a <b>UX/UI designer and UX researcher</b> with a background in <b>psychological counseling</b> and <b>multimedia design</b>. I watch how people really use a product, find the patterns that slow them down, and turn them into clear, evidence-backed decisions.</p>
+      <p class="exp rv" style="--d:.15s">Expertise: Usability testing, Session analysis, Interviews, Figma</p>
+      <span class="pill rv" style="--d:.2s">Listening first, designing second</span>
+    </div>
+  </div>
+  <div class="ct rv">
+    <a href="mailto:nazekeid00@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>nazekeid00@gmail.com</a>
+    <a href="https://www.behance.net/nazekeid1"><svg viewBox="0 0 24 24"><path d="M3 6h6a3 3 0 0 1 0 6H3zm0 6h7a3 3 0 0 1 0 6H3zM14 13h7a3.5 3.5 0 1 0-1 3"/></svg>Behance</a>
+    <a href="https://www.linkedin.com/in/nazek-al-rfooh"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg>LinkedIn</a>
+  </div>
+  <div class="cols">
+    <div class="rv"><h3>Education</h3>
+      <div class="it"><b>University of Jordan</b><em>2022 – 2025</em><span>B.A. Multimedia</span></div>
+      <div class="it"><b>Islamic Sciences University</b><em>2017 – 2021</em><span>B.A. Psychological Counseling</span></div>
+    </div>
+    <div class="rv" style="--d:.1s"><h3>Experience</h3>
+      <div class="it"><b>B2B SaaS company</b><em>Nov 2025 – Nov 2026</em><span>UX Research Intern</span><p>Behavioral audits, usability tests and research reports for a cloud contact-center platform.</p></div>
+      <div class="it"><b>Jawaker</b><em>Apr – Jun 2025</em><span>UX/UI Trainee</span><p>UX research and screen design for the Mancala serious game.</p></div>
+      <div class="it"><b>Private practice</b><em>Earlier</em><span>Psychological Counselor</span><p>One-on-one counseling and tailored guidance plans.</p></div>
+    </div>
+    <div class="rv" style="--d:.2s"><h3>Achievements</h3>
+      <div class="it"><b>Graduated with Excellent</b><em>2021</em><span>Psychological Counseling</span></div>
+      <div class="it"><b>Graduated with Very Good</b><em>2025</em><span>Multimedia</span></div>
+      <div class="it"><b>Digital Marketing</b><em>Certificate</em><span>Professional certification</span></div>
+      <div class="it"><b>Languages</b><em></em><span>Arabic (native) · English (elementary)</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cont" id="contents"><div class="wrap">
+  <h2 class="rv">Contents</h2>
+  <div class="cards">
+    <a href="#p1" class="rv"><div class="im"><img src="img/uxr-cover.jpg" alt="UX Research Portfolio" loading="lazy" style="object-position:8% center"></div><div class="nm"><b>01</b><span>UX Research</span></div></a>
+    <a href="#p2" class="rv" style="--d:.08s"><div class="im"><img src="img/mancala-cover.jpg" alt="Manqala game screens" loading="lazy"></div><div class="nm"><b>02</b><span>Mancala</span></div></a>
+    <a href="#p3" class="rv" style="--d:.16s"><div class="im"><img src="img/masar-cover.jpg" alt="Masar app screens" loading="lazy"></div><div class="nm"><b>03</b><span>Masar</span></div></a>
+    <a href="#p4" class="rv" style="--d:.24s"><div class="im"><img src="img/rps-cover.jpg" alt="Rock Paper Scissors card game" loading="lazy" style="object-position:14% center"></div><div class="nm"><b>04</b><span>Rock Paper Scissors</span></div></a>
+    <a href="#p5" class="rv" style="--d:.32s"><div class="im"><img src="img/pg-cover.jpg" alt="Pattern Guides" loading="lazy" style="object-position:30% center"></div><div class="nm"><b>05</b><span>Pattern Guides</span></div></a>
+  </div>
+</div></section>
+
+<!-- ===== 01 UX RESEARCH ===== -->
+<section class="proj" id="p1">
+  <div class="ph1" style="background:var(--s)"><div class="wrap">
+    <div>
+      <h2 class="rv">UX Research<small>/ B2B contact-center platform</small></h2>
+      <p class="lede rv" style="--d:.1s">UX research for a cloud contact-center platform: finding out why customers took far longer than expected to build and run reports, and what to change.</p>
+      <div class="row2 rv" style="--d:.15s"><span>Duration: <b>Nov 2025 – Nov 2026</b></span><span>Role: <b>UX Research Intern</b></span></div>
+      <div class="chips rv" style="--d:.2s"><span>Session analysis</span><span>Usability testing</span><span>Interviews</span><span>Benchmarking</span><span>Jobs-to-be-Done</span><span>Microsoft Clarity</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" href="https://www.behance.net/gallery/259225393/UX-Research-Portfolio-B2B-Contact-Center-Platform">Full case study on Behance ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="img/uxr-cover.jpg" alt="UX Research Portfolio cover: 250+ sessions, 1,075 in Clarity, 3 test scripts, 2 interview guides"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>Goals</h3><p>Pinpoint exactly where users struggle in reporting, back every claim with a <span class="hl">logged session ID</span>, and turn the evidence into changes the product team can act on.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>Problem statement</h3><p>Users spent <span class="hl">far longer than expected</span> on reporting tasks. Some sessions ran up to 58 minutes for work that should take under 5, but nobody knew where the time went.</p></div>
+    </div>
+
+    <div class="blkh rv"><h3>Research process</h3><p>Four methods, each feeding the next, so every recommendation rests on more than one source.</p></div>
+    <div class="flow rv">
+      <div class="fn st">Start</div><i></i>
+      <div class="fn"><b>Behavioral audits</b><span>4 areas · 254 sessions</span></div><i></i>
+      <div class="fn"><b>Usability tests</b><span>3 moderated scripts</span></div><i></i>
+      <div class="fn"><b>Interviews</b><span>2 guides · JTBD · severity</span></div><i></i>
+      <div class="fn"><b>Benchmarking</b><span>3 contact-center platforms</span></div><i></i>
+      <div class="fn st">Insights report</div>
+    </div>
+
+    <div class="ins">
+      <div class="rv"><h3 class="bigh">Insights</h3>
+        <div class="il"><b>Circular navigation</b><p><span class="hl">80%</span> of users moved in circles through the Reporting Hub before finishing.</p></div>
+        <div class="il"><b>Hesitation on time settings</b><p><span class="hl">70%</span> paused on time configuration, unsure which option to pick.</p></div>
+        <div class="il"><b>Hidden blockers</b><p>An unexplained <span class="hl">mandatory metric</span> and a Finish button that <span class="hl">scrolls out of view</span>.</p></div>
+        <div class="il"><b>Repetitive loops</b><p>One session spent <span class="hl">1h 43m</span> repeating the date → Run Report cycle.</p></div>
+      </div>
+      <div class="rv" style="--d:.1s"><p class="cap">From session analysis, usability tests and interviews, these were the key problems and what each one needs.</p>
+        <div class="pd"><div class="pdh"><b>Pain points</b><b>Design needs</b></div>
+          <div><span>Finish button out of view</span><span>Sticky action bar</span></div>
+          <div><span>Unexplained required fields</span><span>Clear inline messages</span></div>
+          <div><span>Long, crowded builder</span><span>Collapsible sections</span></div>
+          <div><span>Date → Run Report loop</span><span>Bulk Run + global date picker</span></div>
+          <div><span>Reports, not insights</span><span>KPI dashboard + proactive alerts</span></div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="wide rv zm"><img src="img/uxr-findings.jpg" alt="254 recorded sessions, 4 product areas: share of sessions showing each pattern" loading="lazy"></figure>
+
+    <div class="impact">
+      <h3 class="bigh rv">The numbers</h3>
+      <div class="rings">
+        <div class="ring rv"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" style="--p:.8"/></svg><b>80%</b><span>circular navigation</span></div>
+        <div class="ring rv" style="--d:.1s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" style="--p:.7"/></svg><b>70%</b><span>hesitated on time setup</span></div>
+        <div class="ring rv" style="--d:.2s"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50" style="--p:1"/></svg><b>250+</b><span>sessions reviewed in audits</span></div>
+      </div>
+    </div>
+
+    <div class="kf">
+      <div class="rv"><h3>Outcomes<span>&amp; deliverables</span></h3></div>
+      <div class="feat rv" style="--d:.1s;margin-top:0">
+        <div><b>Final Research Insights Report</b><p>Audits, tests, interviews and benchmarking combined, plus a storytelling deck on turning reporting into an insights engine.</p></div>
+        <div><b>KPI dashboard requirements</b><p>Based on industry benchmarks and account usage data.</p></div>
+        <div><b>Proactive Analytics roadmap</b><p>A three-phase plan for moving from reports to proactive insights.</p></div>
+        <div><b>Bilingual UI Pattern Guide</b><p>English/Arabic patterns with RTL as a core rule. <a class="lnk" href="#p5">See project 05 ↓</a></p></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </div>
+</section>
+
+<!-- ===== 02 MANCALA ===== -->
+<section class="proj" id="p2">
+  <div class="ph1" style="background:linear-gradient(160deg,#f4e4d2,#ead2b8)"><div class="wrap">
+    <div>
+      <h2 class="rv">Mancala<small>/ منقلة · serious game</small></h2>
+      <p class="lede rv" style="--d:.1s">A traditional board game designed to be easy to learn, keeping the warmth of a real wooden board. Researched, designed in Figma, then built into a playable prototype.</p>
+      <div class="row2 rv" style="--d:.15s"><span>Duration: <b>Apr – Jun 2025</b></span><span>At: <b>Jawaker</b></span></div>
+      <div class="chips rv" style="--d:.2s"><span>UX research</span><span>Game UI</span><span>Visual design</span><span>Figma</span><span>Prototyping</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" href="https://www.behance.net/gallery/259199629/Manqala-Mancala-Game-UXUI-Design">Full case study on Behance ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="img/mancala-cover.jpg" alt="Manqala home and game screens"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>Goals</h3><p>Make Mancala <span class="hl">approachable for new players</span> while keeping the feel of the real game, with a clear home screen and a readable board.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>Problem statement</h3><p>Many people know Mancala by name but not by its rules. The game state and whose turn it is must be <span class="hl">readable at a glance</span>.</p></div>
+    </div>
+
+    <div class="blkh rv"><h3>Game flow</h3><p>From the home screen to the result, every state was designed in Figma.</p></div>
+    <div class="flow rv">
+      <div class="fn st">Home</div><i></i>
+      <div class="fn"><b>Choose mode</b><span>Competition · Friendly</span></div><i></i>
+      <div class="fn"><b>Your turn</b><span>Pick a pit</span></div><i></i>
+      <div class="fn"><b>Sow marbles</b><span>Extra turn · Capture</span></div><i></i>
+      <div class="fn"><b>Opponent turn</b><span>Computer or player 2</span></div><i></i>
+      <div class="fn st">Win · Lose · Draw</div>
+    </div>
+
+    <figure class="wide rv zm"><img src="img/mancala-gameplay.jpg" alt="Gameplay screens: your turn, sowing the marbles, game result" loading="lazy"></figure>
+
+    <div class="look">
+      <h3 class="bigh rv">Look into the game</h3>
+      <div class="lk">
+        <div class="side l">
+          <div class="co rv"><b>Opponent</b><p>Avatar and name, with a turn tag when it's their move.</p></div>
+          <div class="co rv" style="--d:.1s"><b>Pit counts</b><p>Every pit shows its number, so nobody counts by hand.</p></div>
+          <div class="co rv" style="--d:.2s"><b>Opponent store</b><p>The lower store collects the opponent's marbles.</p></div>
+        </div>
+        <div class="phn rv zm"><iframe src="mancala.html" title="Mancala game screen, annotated" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="side r">
+          <div class="co rv"><b>Menu &amp; sound</b><p>Resume, new match, rules or exit, one tap away.</p></div>
+          <div class="co rv" style="--d:.1s"><b>Your store</b><p>Highlighted when your last marble lands here for an extra turn.</p></div>
+          <div class="co rv" style="--d:.2s"><b>Your turn</b><p>Your avatar glows and playable pits are outlined.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="style rv">
+      <div class="sw"><div style="background:#6b4826;color:#fff"><b>Walnut</b><span>#6B4826</span></div><div style="background:#2a292c;color:#fff"><b>Night board</b><span>#2A292C</span></div><div style="background:#e9ea6b"><b>Turn glow</b><span>#E9EA6B</span></div><div style="background:#f4e7cf"><b>Ivory label</b><span>#F4E7CF</span></div></div>
+      <div class="spec" style="background:linear-gradient(135deg,#3a2a1e,#1f1915)"><p class="ar">منقلة</p><p class="font">Cairo &amp; Lalezar</p><p class="abc">أ ب ت ث ج ح خ د ذ ر ز<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>1234567890</p>
+        <div class="mb"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i><i class="m4"></i><i class="m5"></i></div></div>
+    </div>
+
+    <div class="kf">
+      <div class="rv"><h3>Key features<span>&amp; decisions</span></h3></div>
+      <div class="feat rv" style="--d:.1s;margin-top:0">
+        <div><b>A real wooden board</b><p>Marbles visibly pile up, so the state of play is clear.</p></div>
+        <div><b>Rules in four visual cards</b><p>Pick a pit, extra turn, capture, end of game.</p></div>
+        <div><b>Three difficulty levels</b><p>Easy, medium and hard against the computer, plus two players on one device.</p></div>
+        <div><b>Playable prototype</b><p>The Figma screens built into a working game.</p></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </div>
+</section>
+
+<!-- ===== 03 MASAR ===== -->
+<section class="proj" id="p3">
+  <div class="ph1" style="background:var(--m)"><div class="wrap">
+    <div>
+      <h2 class="rv">Masar<small>/ مسار · mental health app</small></h2>
+      <p class="lede rv" style="--d:.1s">A calm companion for mental well-being, shaped by my counseling background: small daily steps, not homework. About 31 screens and a clickable prototype.</p>
+      <div class="row2 rv" style="--d:.15s"><span>Year: <b>2026</b></span><span>Role: <b>Product Designer</b></span></div>
+      <div class="chips rv" style="--d:.2s"><span>Product design</span><span>Mobile UI</span><span>Information architecture</span><span>Figma</span><span>Prototyping</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" href="https://www.behance.net/gallery/259200155/Masar-Mental-Health-Life-Coaching-App-UXUI">Full case study on Behance ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="img/masar-cover.jpg" alt="Masar welcome, home and coach profile screens"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>Goals</h3><p>Design a mental health app that feels <span class="hl">gentle rather than clinical</span>, and keeps human support one tap away.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>Approach</h3><p>Small daily steps instead of big commitments: every screen asks for <span class="hl">as little effort as possible</span>, so the app fits into a few minutes a day.</p></div>
+    </div>
+
+    <div class="blkh rv"><h3>User flow</h3><p>From first launch to the daily home screen, then out to everything Masar offers.</p></div>
+    <div class="flow rv">
+      <div class="fn st">Splash</div><i></i>
+      <div class="fn"><b>Sign up</b><span>Email · Google · Apple</span></div><i></i>
+      <div class="fn"><b>Verify</b><span>Email code</span></div><i></i>
+      <div class="fn"><b>Profile setup</b><span>4 steps · goals</span></div><i></i>
+      <div class="fn st">Home</div>
+    </div>
+    <div class="tree rv"><span>Home</span><div><em>Programs</em><em>Articles</em><em>Coaches &amp; booking</em><em>Sessions &amp; video call</em><em>Chat</em><em>Community</em><em>Settings</em></div></div>
+
+    <div class="style rv">
+      <div class="sw"><div style="background:#1B5E20;color:#fff"><b>Forest</b><span>#1B5E20</span></div><div style="background:#4CAF50;color:#fff"><b>Leaf</b><span>#4CAF50</span></div><div style="background:#81C784"><b>Sage</b><span>#81C784</span></div><div style="background:#E8F5E9"><b>Mist</b><span>#E8F5E9</span></div></div>
+      <div class="spec" style="background:linear-gradient(135deg,#2E7D32,#1B5E20)"><p class="ar" style="font-family:-apple-system,'SF Pro Display','Segoe UI',Roboto,sans-serif;font-weight:700">Masar</p><p class="font">SF Pro (iOS) · Roboto</p><p class="abc">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>1234567890</p></div>
+    </div>
+
+    <div class="kf">
+      <div class="rv"><h3>Key features<span>&amp; principles</span></h3></div>
+      <div class="feat rv" style="--d:.1s;margin-top:0">
+        <div><b>One-tap mood check-in</b><p>Low effort, every day, right on the home screen.</p></div>
+        <div><b>Short programs</b><p>10–15 minutes a day with soft progress bars.</p></div>
+        <div><b>Human support close by</b><p>The next coaching session sits right under the check-in.</p></div>
+        <div><b>A calm palette</b><p>Greens and generous spacing to lower visual stress.</p></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </div>
+</section>
+
+<!-- ===== 04 RPS ===== -->
+<section class="proj" id="p4">
+  <div class="ph1" style="background:linear-gradient(160deg,#0a1622,#030b13);color:#f8d9a5"><div class="wrap">
+    <div>
+      <h2 class="rv" style="color:#fccc63">Rock Paper Scissors<small style="color:#c59030">/ card game design</small></h2>
+      <p class="lede rv" style="--d:.1s;color:#f8d9a5">A classic, luxurious card game in navy and gold that I designed from scratch, from the first Illustrator artwork to a complete landscape mobile game: play the computer or a friend, power cards, an interactive tutorial, six languages, sound and animation.</p>
+      <div class="row2 rv" style="--d:.15s;color:#c59030"><span>Role: <b style="color:#f8d9a5">UX/UI Designer</b></span><span>Screens: <b style="color:#f8d9a5">30</b></span></div>
+      <div class="chips rv dk" style="--d:.2s"><span>Game UX</span><span>Visual design</span><span>Illustrator</span><span>Figma</span><span>Prototype</span><span>6 languages</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" style="color:#fccc63" href="https://www.behance.net/gallery/259210945/Rock-Paper-Scissors-Card-Game-UXUI-design">Full case study on Behance ↗</a><a class="lnk" style="color:#fccc63" href="https://www.behance.net/gallery/250612091/ROCK-PAPER-SCISSORS">First concept ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="img/rps-cover.jpg" alt="Rock Paper Scissors logo and game screen"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>The idea</h3><p>Rock Paper Scissors is usually pure chance. This version adds <span class="hl">card levels</span> and <span class="hl">power cards</span>, so players make real decisions: which card to play now, which to save, and when to use a power to turn a losing hand around.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>How it plays</h3><p>Each player has 9 cards (3 rocks, 3 papers, 3 scissors, levels 1–3). Same type? <span class="hl">The higher level wins.</span> Each won turn earns a token; 2 rounds of 9 turns; each player gets 2 power cards to use after the reveal.</p></div>
+    </div>
+
+    <div class="ins">
+      <div class="rv"><h3 class="bigh">Design decisions</h3><p style="color:var(--soft);margin-top:12px">The challenges I designed for, and how each one was solved.</p></div>
+      <div class="rv" style="--d:.1s">
+        <div class="pd"><div class="pdh"><b>Challenge</b><b>Solution</b></div>
+          <div><span>Ornate frames can crowd the screen</span><span>One ornate frame per screen; the board is the star</span></div>
+          <div><span>A full hand of cards must fit on a phone</span><span>Landscape layout for phones (844 × 390)</span></div>
+          <div><span>Every moment of a match needs a state</span><span>Full set of states, 30 screens in total</span></div>
+          <div><span>Extra "Next" taps slow the game down</span><span>Tap a card and the turn plays itself</span></div>
+          <div><span>Players must always know whose turn it is</span><span>Your panel glows; the opponent's avatar reacts</span></div>
+          <div><span>New rules are hard to learn by reading</span><span>An interactive 3-turn tutorial</span></div>
+          <div><span>Card text is small on a phone</span><span>Long-press any card to inspect it</span></div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="wide rv zm"><img src="img/rps-turns.jpg" alt="Turn states: your turn, opponent choosing, turn won, use a power, turn lost, draw" loading="lazy"></figure>
+    <figure class="wide rv zm"><img src="img/rps-system.jpg" alt="Design system: colours, cards, buttons, board and type" loading="lazy"></figure>
+
+    <div class="kf">
+      <div class="rv"><h3>Game feel<span>&amp; what I learned</span></h3></div>
+      <div class="feat rv" style="--d:.1s;margin-top:0">
+        <div><b>Card flight, flip and clash</b><p>Cards fly to the board, flip in 3D and collide at the VS point; the winner glows, the loser cracks.</p></div>
+        <div><b>A living opponent</b><p>Thinks, jumps when it wins, shakes when it loses, with short lines like "Not again!".</p></div>
+        <div><b>Gold means important</b><p>When everything is gold, nothing stands out, so bright gold is kept for your turn, wins and tokens.</p></div>
+        <div><b>Learn by playing</b><p>People learn rules faster by playing than reading, so the tutorial is interactive.</p></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </div>
+<div class="wrap">
+    <div class="gp">
+      <div class="rv" style="grid-column:1/-1"><h3>Skills &amp; tools</h3><p>Session analysis · Moderated usability testing · Interviews · Benchmarking · Jobs-to-be-Done · UI design · Prototyping · RTL &amp; bilingual UI · Figma · Microsoft Clarity</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 PATTERN GUIDES ===== -->
+<section class="proj" id="p5">
+  <div class="ph1" style="background:linear-gradient(160deg,#16161a,#0b0b0d);color:#e9e9ee"><div class="wrap">
+    <div>
+      <h2 class="rv" style="color:#fff">Pattern Guides<small style="color:#a5a5ff">/ bilingual UX guide · Arabic &amp; English</small></h2>
+      <p class="lede rv" style="--d:.1s;color:#c9c9d2">A bilingual UX guide for a contact-center and telephony product. I documented how people actually use the product and turned it into one place for its UI patterns: filters, tables, dashboards, dialogs, status badges and page headers.</p>
+      <div class="row2 rv" style="--d:.15s;color:#9a9aa6"><span>Guides: <b style="color:#fff">6</b></span><span>Languages: <b style="color:#fff">English · العربية</b></span></div>
+      <div class="chips rv dk2" style="--d:.2s"><span>Design system</span><span>Pattern library</span><span>RTL &amp; BIDI</span><span>Arabic UI</span><span>Data tables</span><span>Figma</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" style="color:#a5a5ff" href="https://www.behance.net/gallery/259201015/Pattern-Guides-Bilingual-UX-Guide-(ArabicEnglish)">Full project on Behance ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="img/pg-cover.jpg" alt="Pattern Guides home page"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>Goals</h3><p>Give designers and developers <span class="hl">one shared reference</span> so every filter, table and dialog looks and behaves the same, in both languages.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>Arabic-first</h3><p>The product, its data and its users move between Arabic and English every day, so every guide treats <span class="hl">right-to-left layout and mixed-direction text</span> as a core rule, not an afterthought.</p></div>
+    </div>
+    <div class="blkh rv"><h3>The guides</h3><p>Six guides. The Filters guide, for example, covers layout patterns, anatomy, component types and states, dates and empty states, and RTL &amp; BIDI rules.</p></div>
+    <div class="tree rv"><span>UI Guides</span><div><em>Filters &amp; selection</em><em>Data tables &amp; lists</em><em>Dashboards &amp; analytics</em><em>Modals &amp; action dialogs</em><em>Status badges &amp; tags</em><em>Page headers</em></div></div>
+    <figure class="wide rv zm"><img src="img/pg-filters.jpg" alt="Filters and Selection guide page with layout patterns, core rule and usage guide" loading="lazy"></figure>
+    <div class="kf">
+      <div class="rv"><h3>How each guide<span>is written</span></h3></div>
+      <div class="feat rv" style="--d:.1s;margin-top:0">
+        <div><b>A core rule</b><p>One clear rule per pattern, for example when to use a collapsible panel versus an inline top bar.</p></div>
+        <div><b>Why it matters</b><p>The user problem behind the rule, so the team understands it instead of just following it.</p></div>
+        <div><b>When to use · Avoid</b><p>Side-by-side guidance with real components and example pages.</p></div>
+        <div><b>Two languages</b><p>Every page switches between English and Arabic.</p></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </div>
+</section>
+
+<section class="thanks dots" id="contact"><span class="wm">NA</span><div class="wrap">
+  <h2 class="rv">Thank you!</h2>
+  <p class="rv" style="--d:.1s">UX/UI Designer | UX Researcher · open to roles in Amman or remote.</p>
+  <div class="ct rv" style="--d:.15s">
+    <a href="mailto:nazekeid00@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>nazekeid00@gmail.com</a>
+    <a href="https://www.behance.net/nazekeid1"><svg viewBox="0 0 24 24"><path d="M3 6h6a3 3 0 0 1 0 6H3zm0 6h7a3 3 0 0 1 0 6H3zM14 13h7a3.5 3.5 0 1 0-1 3"/></svg>Behance</a>
+    <a href="https://www.linkedin.com/in/nazek-al-rfooh"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg>LinkedIn</a>
+  </div>
+</div></section>
+<footer>© 2026 Nazek Al-Rfooh</footer>
+
+<script>
+{
+  const ok=new Set([1,4,8,15,19,25,30,36,42,48,52,59,65]);
+  let s=`<text x="20" y="30" font-family="Inter" font-weight="600" font-size="14" fill="#16171a">Reporting Hub · 66 recorded sessions</text>`;
+  for(let i=0;i<66;i++){const c=i%11,r=Math.floor(i/11);s+=`<rect class="c" style="transition-delay:${(c+r)*35}ms" x="${20+c*37}" y="${50+r*33}" width="31" height="27" rx="6" fill="${ok.has(i)?'#ffffff':'#2f5bea'}"/>`}
+  s+=`<rect x="20" y="262" width="12" height="12" rx="3" fill="#2f5bea"/><text x="40" y="272" font-family="Inter" font-size="12" fill="#3a3c42">circular navigation (illustrating the 80% finding)</text>`;
+  document.querySelectorAll('.hm').forEach(g=>g.innerHTML=s);
+
+  const cover=document.querySelector('.cover');requestAnimationFrame(()=>setTimeout(()=>cover.classList.add('in'),150));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');hio.unobserve(e.target)}}),{threshold:.3});
+  document.querySelectorAll('.hm').forEach(g=>hio.observe(g));
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);if(red)return;
+    const el=e.target,txt=el.textContent,n=parseFloat(txt),suf=txt.replace(/^[0-9.]+/,'');if(isNaN(n))return;const t0=performance.now();
+    const step=t=>{const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('.stats b,.ring b').forEach(b=>cio.observe(b));
+  const prog=document.getElementById('prog'),links=[...document.querySelectorAll('nav a.n')];
+  const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+    const y=scrollY+140;links.forEach(a=>{const sec=document.querySelector(a.getAttribute('href'));a.classList.toggle('on',!!sec&&sec.offsetTop<=y&&sec.offsetTop+sec.offsetHeight>y)})};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
