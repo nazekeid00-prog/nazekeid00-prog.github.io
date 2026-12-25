@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>وصفات طبخ أمي</title>
+<meta name="claude:search" content="وصفات طبخ أمي: كتاب طبخ تفاعلي بالعربي: غلاف متحرك بصحن كبسة، وصفحات تنقلب مثل كتاب حقيقي. فيه 23 صفحة وصفات للأرز والدجاج والسمك والمعجنات والحلويات، مع بحث ومفضلة وتأشير على المقادير. Interactive flip-book cookbook with photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="وصفات طبخ أمي">
+<meta property="og:description" content="كتاب طبخ تفاعلي فيه 23 صفحة من دفتر أمي">
+<meta property="og:image" content="https://nazekeid00-prog.github.io/cookbook/img/plate.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Markazi+Text:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#1f1b18;--soft:#625a53;--line:#ddd8d2;--red:#ae3519;--table:#232120;--pw:min(calc((100dvh - 108px)*.8),calc(50vw - 28px));--ph:calc(var(--pw)*1.25)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--table);color:var(--ink);font:16px/1.55 'IBM Plex Sans Arabic',sans-serif;overflow:hidden}
+h1,h2,.big{font-family:'Markazi Text',serif;font-weight:500;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f0a63a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{height:calc(100dvh - 68px);display:grid;place-items:center;overflow:hidden;perspective:2400px}
+#book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform .9s cubic-bezier(.45,.05,.3,1);transform-style:preserve-3d;touch-action:pan-y}
+#book.shut{transform:translateX(50%) translateX(calc(var(--pw)*-.5))}
+.pg{position:absolute;top:0;width:50%;height:100%;background:#fff;overflow:hidden;container-type:size}
+#R{right:0}#L{left:0}
+#book:not(.shut){box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#book.shut #R{visibility:hidden}
+#book.shut #L{box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#R::after,#L::after{content:"";position:absolute;inset:0;pointer-events:none}
+#R::after{background:linear-gradient(to right,rgba(0,0,0,.16),transparent 9%)}
+#L::after{background:linear-gradient(to left,rgba(0,0,0,.22),transparent 9%)}
+#leaf{position:absolute;left:0;top:0;width:50%;height:100%;transform-origin:100% 50%;transform-style:preserve-3d;display:none;z-index:5}
+#leaf .pg{width:100%;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#leaf .pg:last-child{transform:rotateY(180deg)}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+.cov{position:absolute;inset:0;background:#26282d url(img/slate.jpg) center/cover;color:#fff;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
+.cov h1{position:absolute;top:4cqh;right:7cqw;font-size:26.5cqw;line-height:.86;white-space:nowrap;padding-top:.08em}
+.cov p{position:absolute;top:7cqh;left:7cqw;margin:0;font-size:max(14px,3.3cqw);line-height:1.5;width:9em;text-align:left}
+.plate{position:absolute;width:92cqw;height:92cqw;left:-16cqw;bottom:-24cqw;border-radius:50%;box-shadow:0 3cqw 7cqw rgba(0,0,0,.65);touch-action:none;cursor:grab;transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-10px))}
+.plate:active{cursor:grabbing}
+.plate img{width:100%;height:100%;border-radius:50%;display:block;transform:rotate(var(--spin,0deg));pointer-events:none}
+.sp{position:absolute;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));pointer-events:none;transform:translate(calc(var(--mx,0)*var(--d)),calc(var(--my,0)*var(--d))) rotate(var(--r))}
+.cov button{position:absolute;right:7cqw;bottom:4cqh;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:#f3b13b;color:#1f1b18;font-weight:600}
+</style>
+<main><div id="book" class="shut">
+<section class="pg" id="R" aria-live="polite"></section>
+<section class="pg" id="L"><div class="cov"><h1>وصفات<br>طبخ أمي</h1></div></section>
+<div id="leaf" aria-hidden="true"><div class="pg"></div><div class="pg"></div></div>
+</div></main>
+<style>
+.tx{position:absolute;inset:0;overflow-y:auto;padding:7cqh 9cqw 5cqh;scrollbar-width:thin}
+.tx .k{margin:0 0 10px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.tx h1{font-size:clamp(46px,13cqw,92px);line-height:.92}
+.en{font:400 24px/1.2 'Markazi Text',serif;color:var(--red);margin:6px 0 24px;direction:ltr;text-align:right}
+.tx h2{font-size:25px;line-height:1.2;color:var(--red);margin:0 0 2px;font-weight:600}
+.cols{columns:1;column-gap:34px}
+.g{margin-bottom:22px}
+.tx ul,.tx ol{margin:0;padding:0;list-style:none}
+.tx ol{list-style:decimal;padding-right:20px}
+.g li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.g label{display:flex;gap:10px;align-items:center;min-height:38px;padding:5px 0;cursor:pointer;line-height:1.35}
+.g input{appearance:none;flex:none;width:18px;height:18px;margin:0;border:1.5px solid #8d847b;border-radius:50%}
+.g input:checked{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 3px #fff}
+.g input:checked+span{color:#756c64;text-decoration:line-through}
+@container (min-width:470px){.cols.one ul{columns:2;column-gap:34px}.cols.two{columns:2}.cols.two .g{break-inside:avoid}}
+.fav{width:44px;height:44px;border:0;background:none;padding:10px;color:var(--red)}
+.fav svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.note{margin:0 0 20px;padding:12px 0;border-block:1px solid var(--line)}
+.how{margin-top:22px}.tm{margin:0 0 10px;color:var(--soft)}
+.how ol{padding-right:24px}.how li{padding:5px 4px 5px 0;line-height:1.6}.how li::marker{color:var(--red);font-weight:600}
+.src{font-size:14px;color:var(--soft);margin:18px 0 0}
+.warn{background:#fbe9c8;padding:12px 14px;margin:0}
+
+.top{display:flex;gap:10px;margin:14px 0 18px}
+.top input{flex:1;min-height:46px;font-size:16px;border:0;border-bottom:2px solid var(--ink);background:none;padding:0 2px;border-radius:0}
+.top button{min-height:46px;border:1.5px solid var(--ink);background:none;border-radius:4px;padding:0 14px}
+.top button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.toc h2{margin-top:16px}
+.toc li button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;text-align:right;font-size:17px}
+.toc li button:hover{color:var(--red)}
+.toc li img{width:38px;height:38px;object-fit:cover;border-radius:50%;flex:none}
+.toc li span{flex:1}
+
+nav{height:68px;display:flex;align-items:center;justify-content:center;gap:8px;color:#f4eee7;padding:0 12px}
+nav button{min-height:46px;padding:0 18px;border:1px solid #76706a;border-radius:4px;background:none}
+nav button:hover{background:#3a3735}
+nav button:disabled{opacity:.4;cursor:default}
+#pos{min-width:92px;text-align:center;font-size:14px;color:#d3cbc3}
+
+@media(max-width:819px){
+:root{--pw:100vw;--ph:calc(100dvh - 64px)}
+main{height:var(--ph)}nav{height:64px;gap:6px}nav button{padding:0 14px}#pos{min-width:70px}
+#book{width:100vw}#book.shut{transform:none}
+.pg,#leaf{width:100%}#R{display:none}#L::after{display:none}
+.tx.m{overflow-y:auto;padding:0}
+.tx.m .im{height:48cqh;width:100%;object-fit:cover;display:block}
+.tx.m .in{padding:14px 22px 34px}
+.tx:not(.m){padding:20px 22px 34px}
+.cov h1{font-size:min(30cqw,24cqh);line-height:.86;top:7cqh}
+.sp[src*=leaf]{right:9cqw!important;top:46cqh!important}
+.plate{width:112cqw;height:112cqw;left:-20cqw;bottom:-18cqw}
+}
+</style>
+<nav aria-label="تصفح الكتاب">
+<button id="prev">السابق</button><button id="toc">المحتويات</button><span id="pos"></span><button id="next">التالي</button>
+</nav>
+<script src="recipes.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),B=$('book'),R=$('R'),L=$('L'),F=$('leaf'),[FA,FB]=F.children;
+const mq=matchMedia('(max-width:819px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+const N=BOOK.length+2;let s=0,busy=false,onlyFav=false,q='',peek=0;
+let st={c:{},f:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem('cookbook')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('cookbook',JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const heart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4 2.5 5.6 4.7 3.5 7.3 3.5c1.9 0 3.6 1 4.7 2.8 1.1-1.8 2.8-2.8 4.7-2.8 2.6 0 4.8 2.1 4.8 4.9 0 3.6-2.5 7.1-9.5 12.1z"/></svg>';
+
+const cover=()=>`<div class="cov"><h1>وصفات<br>طبخ أمي</h1>
+<img class="sp" src="img/cinnamon.webp" alt="" style="width:34cqw;right:-2cqw;bottom:27cqh;--d:22px;--r:64deg">
+<img class="sp" src="img/leaf.webp" alt="" style="width:15cqw;right:12cqw;top:42cqh;--d:30px;--r:-20deg">
+<div class="plate"><img src="img/plate.jpg" alt="صحن كبسة دجاج مع بصل محمّر" draggable="false"></div>
+<button data-go="1">تصفّح الكتاب</button></div>`;
+const list=()=>{let out='',n=0;for(const [k,name] of CHAPTERS){const li=BOOK.map((r,i)=>[r,i]).filter(([r,i])=>r.ch===k&&(!onlyFav||st.f[r.id])&&(!q||(r.t+' '+r.en+' '+r.g.map(g=>g[1].join(' ')).join(' ')+' '+r.x.join(' ')).toLowerCase().includes(q)));
+ if(!li.length)continue;n+=li.length;out+=`<h2>${name}</h2><ul>`+li.map(([r,i])=>`<li><button data-go="${i+2}" data-peek="${i}"><img src="img/${r.id}.jpg" alt="" loading="lazy"><span>${esc(r.t)}</span>${i+1}</button></li>`).join('')+'</ul>'}
+ return n?out:`<p>${onlyFav&&!q?'لسا ما في مفضلة. اضغط على القلب بصفحة أي وصفة.':'ما في وصفة بهاد الاسم أو المكوّن.'}</p>`};
+const toc=()=>`<div class="tx toc"><h1>المحتويات</h1><div class="top"><input id="q" type="search" placeholder="ابحث عن وصفة أو مكوّن" aria-label="ابحث عن وصفة أو مكوّن" value="${esc(q)}"><button data-fav-only aria-pressed="${onlyFav}">المفضلة</button></div><div id="list">${list()}</div></div>`;
+const text=r=>`<div class="k"><span>${CHAPTERS.find(c=>c[0]===r.ch)[1]}</span><button class="fav" data-fav="${r.id}" aria-pressed="${!!st.f[r.id]}" aria-label="أضف للمفضلة">${heart}</button></div><h1>${esc(r.t)}</h1><p class="en">${esc(r.en)}</p>
+<div class="cols ${r.g.length>1?'two':'one'}">${r.g.map(([h,it],a)=>`<div class="g"><h2>${esc(h)}</h2><ul>${it.map((x,b)=>{const id=r.id+'-'+a+'-'+b;return `<li><label><input type="checkbox" data-c="${id}"${st.c[id]?' checked':''}><span>${esc(x)}</span></label></li>`}).join('')}</ul></div>`).join('')}</div>
+${r.x.length?`<div class="g add"><h2>كميات مضافة</h2><ul>${r.x.map((x,b)=>{const id=r.id+'-x-'+b;return `<li><label><input type="checkbox" data-c="${id}"${st.c[id]?' checked':''}><span>${esc(x)}</span></label></li>`}).join('')}</ul></div>`:''}
+${r.m?`<p class="${r.warn?'warn':'note'}">${r.warn?'':'من الدفتر: '}${esc(r.m.join(' '))}</p>`:''}
+<div class="how"><h2>الطريقة</h2><p class="tm">${esc(r.tm)}</p><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="src">المقادير من دفتر أمي. الطريقة والوقت والحرارة${r.x.length?' والكميات المضافة':''} اقتراح مكمّل، مش من الدفتر.</p></div>`;
+const img=r=>`<img class="ph" src="img/${r.id}.jpg" alt="${esc(r.t)}">`;
+const left=i=>{if(i===0)return cover();const r=BOOK[i-2];if(mq.matches)return i===1?toc():`<div class="tx m"><img class="im" src="img/${r.id}.jpg" alt="${esc(r.t)}"><div class="in">${text(r)}</div></div>`;return i===1?img(BOOK[peek]):img(r)};
+const right=i=>mq.matches||i===0?'':i===1?toc():`<div class="tx">${text(BOOK[i-2])}</div>`;
+function ui(){$('pos').textContent=s===0?'الغلاف':s===1?'المحتويات':`${s-1} من ${BOOK.length}`;$('prev').disabled=s===0;$('next').disabled=s===N-1;$('toc').disabled=s===1;
+ for(const d of[1,-1]){const r=BOOK[s-2+d];if(r)new Image().src=`img/${r.id}.jpg`}
+ const h=s===0?'':s===1?'#contents':'#'+BOOK[s-2].id;if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}
+function paint(){B.classList.toggle('shut',s===0);R.innerHTML=right(s);L.innerHTML=left(s);ui()}
+function go(t){if(busy||t===s||t<0||t>=N)return;const f=t>s,o=s;s=t;
+ if(still.matches){paint();return}
+ busy=true;F.style.display='block';
+ if(f){FA.innerHTML=left(o);FB.innerHTML=right(t);L.innerHTML=left(t)}else{FA.innerHTML=left(t);FB.innerHTML=right(o);R.innerHTML=right(t)}
+ if(f&&o===0)R.style.visibility='hidden';
+ if(!f&&t===0)R.innerHTML='';
+ B.classList.toggle('shut',t===0);if(!f&&t===0)R.style.visibility='hidden';
+ const a=F.animate([{transform:`rotateY(${f?0:180}deg)`},{transform:`rotateY(${f?180:0}deg)`}],{duration:o===0||t===0?1100:850,easing:'cubic-bezier(.45,.05,.3,1)',fill:'both'});
+ const end=()=>{if(!busy)return;R.style.visibility='';paint();F.style.display='none';a.cancel();FA.innerHTML=FB.innerHTML='';busy=false};
+ a.onfinish=end;setTimeout(end,1400);ui()}
+const has=new Map(BOOK.map((r,i)=>['#'+r.id,i+2]));has.set('#contents',1);
+$('next').onclick=()=>go(s+1);$('prev').onclick=()=>go(s-1);$('toc').onclick=()=>go(1);
+addEventListener('hashchange',()=>go(has.get(location.hash)??0));
+addEventListener('keydown',e=>{if(e.target.matches('input[type=search]'))return;if(e.key==='ArrowLeft')go(s+1);if(e.key==='ArrowRight')go(s-1)});
+let moved=false;
+B.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const v=e.target.closest('[data-fav]');if(v){const k=v.dataset.fav;st.f[k]?delete st.f[k]:st.f[k]=1;save();v.setAttribute('aria-pressed',!!st.f[k]);return}
+ const o=e.target.closest('[data-fav-only]');if(o){onlyFav=!onlyFav;o.setAttribute('aria-pressed',onlyFav);$('list').innerHTML=list();return}
+ if(e.target.closest('.cov')&&!moved)go(1)});
+B.addEventListener('change',e=>{const k=e.target.dataset.c;if(k){e.target.checked?st.c[k]=1:delete st.c[k];save()}});
+B.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();$('list').innerHTML=list()}});
+B.addEventListener('pointerover',e=>{const p=e.target.closest('[data-peek]');if(p&&s===1&&!mq.matches&&!busy&&+p.dataset.peek!==peek){peek=+p.dataset.peek;L.innerHTML=left(1)}});
+let sx=0,sy=0;
+B.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+B.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(spin||Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||e.target.closest('.plate'))return;go(s+(dx>0?1:-1))});
+let spin=null,ang=0,vel=.06;const root=document.documentElement;
+const at=(e,p)=>{const r=p.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+B.addEventListener('pointerdown',e=>{moved=false;const p=e.target.closest('.plate');if(p&&!busy){spin={p,a:at(e,p)};p.setPointerCapture(e.pointerId)}});
+addEventListener('pointermove',e=>{root.style.setProperty('--mx',(e.clientX/innerWidth-.5)*2);root.style.setProperty('--my',(e.clientY/innerHeight-.5)*2);
+ if(spin){const n=at(e,spin.p);let d=n-spin.a;d=(d+540)%360-180;if(Math.abs(d)>.6)moved=true;ang+=d;vel=Math.max(-9,Math.min(9,d));spin.a=n;root.style.setProperty('--spin',ang+'deg')}});
+for(const x of['pointerup','pointercancel'])addEventListener(x,()=>{spin=null});
+(function tick(){if(s===0&&!spin&&!still.matches){vel+=((vel<0?-.06:.06)-vel)*.03;ang+=vel;root.style.setProperty('--spin',ang+'deg')}requestAnimationFrame(tick)})();
+mq.addEventListener('change',paint);
+s=has.get(location.hash)??0;paint();
+}
+</script>
+</body>
+</html>
