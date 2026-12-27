@@ -66,7 +66,7 @@ section{padding:clamp(56px,8vw,110px) 0}
 .it p{grid-column:1/-1;font-size:14px;color:var(--soft)}
 /* contents */
 .cont h2{font-weight:400;font-size:clamp(40px,5vw,60px);margin-bottom:36px}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 16px}
 @media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cards a{text-decoration:none;display:block}
 .cards .im{aspect-ratio:3/4;border-radius:14px;overflow:hidden;position:relative;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -257,6 +257,8 @@ html.js .zm{transform:scale(.92) translateY(30px)}html.js .zm.in{transform:none}
     <a href="#p3" class="rv" style="--d:.16s"><div class="im"><img src="img/masar-cover.jpg" alt="Masar app screens" loading="lazy"></div><div class="nm"><b>03</b><span>Masar</span></div></a>
     <a href="#p4" class="rv" style="--d:.24s"><div class="im"><img src="img/rps-cover.jpg" alt="Rock Paper Scissors card game" loading="lazy" style="object-position:14% center"></div><div class="nm"><b>04</b><span>Rock Paper Scissors</span></div></a>
     <a href="#p5" class="rv" style="--d:.32s"><div class="im"><img src="img/pg-cover.jpg" alt="Pattern Guides" loading="lazy" style="object-position:30% center"></div><div class="nm"><b>05</b><span>Pattern Guides</span></div></a>
+    <a href="#p6" class="rv"><div class="im"><img src="warak/pages/01-cover.jpg" alt="WARAK! game cover" loading="lazy"></div><div class="nm"><b>06</b><span>WARAK!</span></div></a>
+    <a href="#p7" class="rv" style="--d:.08s"><div class="im"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/eaa610260380629.6b2be59be2a8d.jpg" alt="Yaqouta ready tomato skillet in its own pan" loading="lazy"></div><div class="nm"><b>07</b><span>Yaqouta</span></div></a>
   </div>
 </div></section>
 
@@ -525,6 +527,62 @@ html.js .zm{transform:scale(.92) translateY(30px)}html.js .zm.in{transform:none}
         <div><b>Two languages</b><p>Every page switches between English and Arabic.</p></div>
       </div>
     </div>
+    <div class="sep"></div>
+  </div>
+</section>
+
+<!-- ===== 06 WARAK ===== -->
+<section class="proj" id="p6">
+  <div class="ph1" style="background:#ffc24a"><div class="wrap">
+    <div>
+      <h2 class="rv" style="color:#a5302c">WARAK!<small style="color:#4b1d1b">/ <span lang="ar" dir="rtl">وراك!</span> · horror-comedy game</small></h2>
+      <p class="lede rv" style="--d:.1s;color:#2b1a12">"Behind you!" A horror-comedy game for 1 to 4 players, inspired by the monsters Arab grandmothers told us about. Four friends go back to the old neighborhood at night, and the monsters turn out to be real.</p>
+      <div class="row2 rv" style="--d:.15s;color:#4b1d1b"><span>Year: <b>2026</b></span><span>Players: <b>1–4</b></span><span>Platform: <b>Phone &amp; computer</b></span></div>
+      <div class="chips rv" style="--d:.2s"><span>Game design</span><span>Character design</span><span>Game UI</span><span>Illustration</span><span>Arabic UI</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" style="color:#8a1f1c" href="warak/">Play the game ↗</a><a class="lnk" style="color:#8a1f1c" href="https://www.behance.net/gallery/260548961/WARAK-Arab-Folklore-Horror-Comedy-Game">Full project on Behance ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="warak/pages/02-key.jpg" alt="The four friends and the monsters of WARAK! in the old neighborhood at night"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>The idea</h3><p>We were <span class="hl">scared</span> of these stories as children, we laughed at them when we grew up, and we understood them once we heard where they came from. The game is built on those three feelings.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>How it plays</h3><p>Run, hide and hum. Each friend has <span class="hl">their own ability</span>, the noise you make matters, and the team shares its hearts. Three levels: Story, Fear and Nightmare.</p></div>
+    </div>
+    <figure class="wide rv zm"><img src="warak/pages/16-monsters.jpg" alt="Eight monsters from Arab folk tales" loading="lazy"></figure>
+    <figure class="wide rv zm"><img src="warak/pages/35-controls.jpg" alt="Game controls: walk, run, hide, team abilities and hearts" loading="lazy"></figure>
+    <div class="kf">
+      <div class="rv"><h3>Key features<span>&amp; decisions</span></h3></div>
+      <div class="feat rv" style="--d:.1s;margin-top:0">
+        <div><b>Arab characters</b><p>Four friends and eight monsters, all drawn from tales people in the region grew up with.</p></div>
+        <div><b>Scary, then funny</b><p>A 2D cartoon style keeps the monsters threatening without losing the joke.</p></div>
+        <div><b>Made for a sideways phone</b><p>Movement on one side, run and hide on the other, abilities in the middle.</p></div>
+        <div><b>Playable</b><p>The design is built into a working game. <a class="lnk" href="warak/">Try it ↗</a></p></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+  </div>
+</section>
+
+<!-- ===== 07 YAQOUTA ===== -->
+<section class="proj" id="p7">
+  <div class="ph1" style="background:#f6ecd6"><div class="wrap">
+    <div>
+      <h2 class="rv" style="color:#a80f1c">Yaqouta<small style="color:#0f5a1c">/ <span lang="ar" dir="rtl">ياقوتة</span> · tomato brand identity</small></h2>
+      <p class="lede rv" style="--d:.1s">An imagined Jordanian tomato brand: the name, the logo and the packaging, in Arabic and English. The main product is a ready tomato skillet, qalayet bandora, sold in its own pan. <b>Heat it. Dip it.</b></p>
+      <div class="row2 rv" style="--d:.15s"><span>Year: <b>2026</b></span><span>Type: <b>Concept project</b></span></div>
+      <div class="chips rv" style="--d:.2s"><span>Brand identity</span><span>Naming</span><span>Logo</span><span>Packaging</span><span>Arabic typography</span></div>
+      <div class="cta rv" style="--d:.25s"><a class="lnk" style="color:#a80f1c" href="https://www.behance.net/gallery/260380629/Yaqouta-Tomato-Brand-Identity-Packaging">Full case study on Behance ↗</a></div>
+    </div>
+    <div class="shot rv zm"><img class="cov" src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/eaa610260380629.6b2be59be2a8d.jpg" alt="Yaqouta tomato skillet, sold in its own pan"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="gp">
+      <div class="rv"><h3>The idea</h3><p>Tomatoes are in almost every Jordanian kitchen. Yaqouta, "a ruby", gives them <span class="hl">a name and a face</span>, and starts from a dish everyone here knows: qalayet bandora.</p></div>
+      <div class="r rv" style="--d:.1s"><h3>The logo</h3><p>One fixed mark: a tomato, a figure and leaves in a single shape, <span class="hl">built from circles</span>, with an Arabic wordmark that stays the same on every product.</p></div>
+    </div>
+    <figure class="wide rv zm"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5af522260380629.6b2bdfc2a8a23.jpg" alt="The Yaqouta logo construction, built from circles" loading="lazy"></figure>
+    <figure class="wide rv zm"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/bae247260380629.6b2bdfc2a7b62.jpg" alt="The Yaqouta product range: pans, jars, bottle, tube and can" loading="lazy"></figure>
+    <figure class="wide rv zm"><img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/4d46eb260380629.6b2be140473c6.jpg" alt="Yaqouta jars on a supermarket shelf" loading="lazy"></figure>
     <div class="sep"></div>
   </div>
 </section>
